@@ -1,0 +1,13 @@
+{% load static %}
+<html lang="en">
+    <head>
+        <link rel="stylesheet" href="{% static "myapp/style.css" %}">
+    </head>
+<body>
+    <form action="{% url 'pre_defined_form' %}" method="post">
+        {% csrf_token %}
+        {{ form }}
+        <input type="submit" value="OK">
+    </form>
+</body>
+</html>

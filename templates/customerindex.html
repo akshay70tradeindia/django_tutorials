@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+
+{% block title %} This is base class inherited title{% endblock title%}
+
+{% block content %}
+    <!DOCTYPE html>
+    <html lang="en">
+        <head>
+            <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Document</title>
+    </head>
+    <body>
+        <h1>This is customer templates html about {{title}} </h1>
+        
+        hello world this page is about {{title}}
+        and we are 
+        {% if  title == "CRM" %}
+        This is IF block
+        {% elif title == "Customer relationship management CRM" %}
+        "This is the ELif block "
+        {% else %}
+        "Nothing matched withe the title"
+        {% endif %}
+        
+        {% comment %} for loop {% endcomment %}
+        <p>
+            {% for task in task_list %}
+            {{task}}
+            {% endfor %}
+        </p>
+        
+    </html>
+{% endblock content%}

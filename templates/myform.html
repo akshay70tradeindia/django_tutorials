@@ -1,0 +1,31 @@
+{% load static %}
+<html lang="en">
+    <head>
+        <link rel="stylesheet" href="{% static 'myapp/style.css' %}">
+    </head>
+<body>
+    <div class="container">
+
+        <form action="{% url 'addnew'%}" method="post">
+            {% csrf_token %}
+            <p>
+                <label for="website">Website : </label>
+                <input type="text" id="website" name="website">
+            </p>
+            <p>
+                <label for="mail">Email : </label>
+            <input type="text" id="mail" name="mail">
+        </p>
+        <p>
+            <label for="name">Name : </label>
+            <input type="text" id="name" name="name">
+        </p>
+        <p>
+            <label for="phonenumber">Phone Number</label>
+            <input type="text" id="phonenumber" name="phonenumber">
+        </p>
+        <input type="submit" value="OK" id="btn">
+    </form>
+</div>
+</body>
+</html>
