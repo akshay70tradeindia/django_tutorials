@@ -16,6 +16,11 @@ Including another URLconf
 """
 from django.contrib import admin
 from django.urls import path,include
+from . import views
+
+# we map the view of handler404 with the url
+handler404 = views.handler404
+
 
 urlpatterns = [
     path('admin/', admin.site.urls),

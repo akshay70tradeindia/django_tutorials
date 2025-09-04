@@ -26,7 +26,7 @@ SECRET_KEY = 'django-insecure-=y(mp#v=d@$dve^s=81iqdt%rg%_xswzm8ohm4ay0402&$et4(
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
-ALLOWED_HOSTS = []
+ALLOWED_HOSTS = ["*"]
 
 
 # Application definition
@@ -117,8 +117,16 @@ USE_TZ = True
 # Static files (CSS, JavaScript, Images)
 # https://docs.djangoproject.com/en/5.2/howto/static-files/
 
-STATIC_URL = 'static/'
-STATICFILES_DIRS=[os.path.join(BASE_DIR,'static')]
+# URL to use when referring to static files
+STATIC_URL = "/static/"
+
+# Directory where collectstatic will put all files (for production)
+STATIC_ROOT = BASE_DIR / "staticfiles"
+
+# Additional locations of static files (for development)
+STATICFILES_DIRS = [
+    BASE_DIR / "static",
+]
 
 # Default primary key field type
 # https://docs.djangoproject.com/en/5.2/ref/settings/#default-auto-field

@@ -1,9 +1,10 @@
-from django.shortcuts import render
+from django.shortcuts import render,redirect
 from django.http import HttpResponse
 from myapp.models import DreamComesTrue
 from .forms import DreamComesTrueForm
 from django.views.decorators.csrf import csrf_exempt
 from django.views.generic import CreateView
+import datetime
 
 # Create your views here.
 def index(request):
@@ -42,3 +43,18 @@ def success(request):
 
 def picturePg(request):
     return render(request,"picturePg.html",{})
+
+
+# this view is showing the use of redirect method
+def hello(request):
+    today = datetime.datetime.now().date()
+    return redirect("https://www.djangoproject.com")
+
+def viewArticle(request):
+    year="2025"
+    month="09"
+    return redirect('viewArticle2',year=year,month=month)
+
+def viewArticle2(request,year,month):
+    text="Displaying articles of : %s/%s"%(year,month)
+    return HttpResponse(text)

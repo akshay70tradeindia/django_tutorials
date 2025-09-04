@@ -9,5 +9,8 @@ urlpatterns = [
     path("add/",DRCreateView.as_view(),name="add"),
     path("success/",views.success,name="success"),
     path("picturePg/",views.picturePg,name="Picture_page"),
+    path("hello/",views.hello,name="redirect_to_linkedin"),
+    path("viewArticle/",views.viewArticle, name="viewArticle"),
+    path("viewArticle2/<str:year>/<str:month>/",views.viewArticle2,name="viewArticle2"),
 ]
 
